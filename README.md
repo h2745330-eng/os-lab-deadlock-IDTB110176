@@ -10,7 +10,7 @@ This README documents the step-by-step completion of the Quantum Vault Deadlock 
 - Formatted both with `ext4` filesystem.  
 - Mounted the drives using `udisksctl` and created symlinks `mount_alpha` and `mount_beta`.  
 
-![Level 1 Mount Verification](OS-LAB/screenshot1.jpg)
+![Level 1 Mount Verification](OS-Lab/screenshot1.jpg)
 
 **Explanation:**  
 The `df -h | grep loop` output shows both loop devices are mounted, verifying that the virtual drives are accessible.
@@ -23,7 +23,7 @@ The `df -h | grep loop` output shows both loop devices are mounted, verifying th
 - Executed simultaneously, the scripts froze due to circular wait (classic deadlock).  
 - Verified with `ps aux | grep sync_` to see stuck processes.  
 
-![Level 2 Deadlock](OS-LAB/screenshot2.jpg)
+![Level 2 Deadlock](OS-Lab/screenshot2.jpg)
 **Explanation:**  
 `sync_up` holds the Alpha lock and waits for Beta, while `sync_down` holds Beta and waits for Alpha. Both scripts cannot proceed, causing a deadlock.
 
@@ -35,7 +35,7 @@ The `df -h | grep loop` output shows both loop devices are mounted, verifying th
 - Wrote cross-user scripts `cross_sync_alpha` and `cross_sync_beta`.  
 - Simultaneous execution caused a distributed deadlock across user accounts.  
 
-![Level 4 Multiplayer Deadlock](OS-LAB/screenshot4.jpg)
+![Level 4 Multiplayer Deadlock](OS-Lab/screenshot4.jpg)
 
 **Explanation:**  
 Both scripts wait for the partner’s lock while holding their own, simulating a cross-user distributed denial-of-service scenario.
@@ -48,7 +48,7 @@ Both scripts wait for the partner’s lock while holding their own, simulating a
 - Updated `cross_sync_beta` to acquire Alpha first, then Beta.  
 - Re-tested simultaneous execution; scripts completed sequentially without freezing.  
 
-![Level 5 Resource Ordering](OS-LABscreenshot5.jpg)
+![Level 5 Resource Ordering](OS-Lab/screenshot5.jpg)
 
 **Explanation:**  
 By acquiring locks in the same global order, the circular wait condition is broken. Deadlock is prevented, and synchronization completes safely.
@@ -61,7 +61,7 @@ By acquiring locks in the same global order, the circular wait condition is brok
 - If a lock cannot be acquired, the script aborts gracefully instead of freezing.  
 - Tested against `sync_up` holding Alpha lock.  
 
-![Level 6 Timeout Recovery](OS-LAB/screenshot6.jpg)
+![Level 6 Timeout Recovery](OS-Lab/screenshot6.jpg)
 
 **Explanation:**  
 The timeout ensures that hung processes do not block the system indefinitely, improving server stability.
@@ -73,7 +73,7 @@ The timeout ensures that hung processes do not block the system indefinitely, im
 - Created `teardown` script to safely unmount both vaults and detach loop devices.  
 - Verified with `df -h | grep loop`; no loop devices remained.  
 
-![Level 7 Teardown](OS-LAB/screenshot7.jpg)
+![Level 7 Teardown](OS-Lab/screenshot7.jpg)
 
 **Explanation:**  
 Proper teardown prevents filesystem corruption and frees kernel resources, ensuring safe system cleanup.
